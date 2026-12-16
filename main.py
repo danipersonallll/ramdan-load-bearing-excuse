@@ -2,6 +2,9 @@
 """Load-Bearing Excuse: The One-Line Contest.
 
 Writes the entry text to entry.txt in the output directory.
+
+The excuse: a temporary retry loop whose duplicate emails became a
+heartbeat other services depend on — removing it pages the on-call.
 """
 
 import os
@@ -19,8 +22,8 @@ def check(text: str) -> str:
         raise ValueError("text must not be empty")
     if len(text) > MAX_CHARS:
         raise ValueError(f"text too long: {len(text)} > {MAX_CHARS} chars")
-    if "\n" in text or "\r" in text:
-        raise ValueError("text must be a single line")
+    if "\n" in text or "\r" in text or "\t" in text:
+        raise ValueError("text must be a single line, no tabs")
     return text
 
 
